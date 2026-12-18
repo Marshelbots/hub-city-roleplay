@@ -45,6 +45,13 @@ export default async function handler(req, res) {
       await sql`UPDATE applications SET status = ${status} WHERE id = ${id}`;
       return json(res, 200, { ok: true });
     }
+    if (req.method === "DELETE") {
+      if (!isAdmin(req)) return json(res, 401, { error: "Unauthorized" });
+      const id = Number(req.body?.id);
+      if (!Number.isInteger(id)) return json(res, 400, { error: "Invalid id" });
+      await sql`DELETE FROM applications WHERE id = ${id}`;
+      return json(res, 200, { ok: true });
+    }
     return json(res, 405, { error: "Method not allowed" });
   } catch (e) {
     return json(res, 500, { error: "Database error" });

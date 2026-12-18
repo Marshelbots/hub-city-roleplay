@@ -204,7 +204,9 @@ apps.forEach(a=>{const row=document.createElement("div");row.className="adminrow
 row.innerHTML=`<span><b>#${a.id} ${a.roblox}</b> → ${a.department}<br><span class="small">${new Date(a.created_at).toLocaleString()} · Discord: ${a.discord||"—"} · Age: ${a.age_range} · ${a.status}</span></span>`;
 const sel=document.createElement("select");["pending","accepted","denied"].forEach(v=>{const o=document.createElement("option");o.value=v;o.textContent=v[0].toUpperCase()+v.slice(1);o.selected=a.status===v;sel.appendChild(o)});
 sel.onchange=async()=>{await fetch("/api/applications",{method:"PATCH",headers:{"content-type":"application/json","x-admin-password":adminPw},body:JSON.stringify({id:a.id,status:sel.value})});loadAdminApps()};
-row.appendChild(sel);el.appendChild(row)})}catch(e){el.textContent="Could not load applications from the database."}}
+row.appendChild(sel);const del=document.createElement("button");del.className="btn alt";del.textContent="Delete";
+del.onclick=async()=>{if(!confirm("Delete application #"+a.id+"?"))return;await fetch("/api/applications",{method:"DELETE",headers:{"content-type":"application/json","x-admin-password":adminPw},body:JSON.stringify({id:a.id})});loadAdminApps()};
+row.appendChild(del);el.appendChild(row)})}catch(e){el.textContent="Could not load applications from the database."}}
 function renderAll(){document.getElementById("announcement").textContent=config.announcement;renderDepts();renderStaff();renderApplyOptions();if(!document.getElementById("adminPanel").classList.contains("hidden"))renderAdmin()}
 document.getElementById("appForm").onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);const get=k=>f.get(k)||"";
 const text=`HUB CITY ROLEPLAY APPLICATION\nSubmitted: ${new Date().toLocaleString()}\nRoblox: ${get("roblox")}\nDiscord: ${get("discord")}\nAge range: ${get("age")}\nApplying for: ${get("department")}\nAvailability: ${get("availability")}\n\nER:LC EXPERIENCE\n${get("experience")}\n\nWHY HUB CITY / THIS DEPARTMENT\n${get("why")}\n\nSCENARIO ANSWER\n${get("scenario")}`;
