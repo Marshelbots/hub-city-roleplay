@@ -96,7 +96,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);padding:28px 20px;max
 
 <section class="page" id="page-apply">
 <h2>Community &amp; Department Application</h2>
-<p class="lead">One form for general membership and department applications. When you submit, your application is built into a clean summary you can copy or download and send to staff.</p>
+<p class="lead">One form for general membership and department applications. Submitting saves your application straight to the community database for staff review — you also get a copy you can download.</p>
 <form id="appForm">
 <label>Roblox username *</label><input required name="roblox">
 <label>Discord username</label><input name="discord">
@@ -107,11 +107,11 @@ footer{border-top:1px solid var(--line);color:var(--muted);padding:28px 20px;max
 <label>Scenario: You are first on scene to a crash on the Hattiesburg/Petal line and the other city's unit is closer. What do you do? *</label><textarea required name="scenario" rows="4"></textarea>
 <label>Availability</label><input name="availability" placeholder="Days/times, timezone">
 <label><input type="checkbox" required style="width:auto"> I agree to the community rules and understand this is fictional roleplay, not a real agency.</label><br><br>
-<button class="btn" type="submit">Build my application</button>
+<button class="btn" type="submit">Submit application</button>
 </form>
-<div id="appResult" class="hidden"><h3>Your application is ready</h3><textarea id="appText" rows="14" readonly></textarea>
+<div id="appResult" class="hidden"><h3 id="appResultTitle">Your application is ready</h3><textarea id="appText" rows="14" readonly></textarea>
 <button class="btn" onclick="copyApp()">Copy application</button><button class="btn alt" onclick="downloadApp()">Download .txt</button>
-<p class="small">Send the copied application to staff in Discord (invite link coming with launch). A copy is also saved in this browser.</p></div>
+<p class="small">Staff review applications from the admin panel. Keep your copy for your records.</p></div>
 </section>
 
 <section class="page" id="page-research">
@@ -133,7 +133,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);padding:28px 20px;max
 <label>Admin password</label><input type="password" id="adminPw" autocomplete="current-password">
 <button class="btn" onclick="adminLogin()">Log in</button><p class="small" id="adminMsg"></p></div>
 <div id="adminPanel" class="hidden">
-<p class="banner">Changes save in this browser. Export the config and send it to Ghost / commit it to the site so every visitor sees the same statuses. A live database can replace this step later.</p>
+<p class="banner">Connected to the community database. Announcement and department status changes save live for every visitor, and submitted applications appear below.</p>
 <h3>Announcement banner</h3><textarea id="annInput" rows="2"></textarea><button class="btn" onclick="saveAnnouncement()">Save announcement</button>
 <h3 style="margin-top:28px">Department application status</h3><div id="adminDepts"></div>
 <h3 style="margin-top:28px">Config</h3>
@@ -141,7 +141,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);padding:28px 20px;max
 <button class="btn alt" onclick="resetConfig()">Reset to launch defaults</button>
 <textarea id="configText" rows="8" placeholder="Exported config appears here. Paste a config and import it below."></textarea>
 <button class="btn" onclick="importConfig()">Import config</button>
-<h3 style="margin-top:28px">Applications saved in this browser</h3><div id="adminApps" class="small"></div>
+<h3 style="margin-top:28px">Applications (database)</h3><div id="adminApps" class="small"></div>
 </div>
 </section>
 </main>
@@ -173,7 +173,12 @@ const STAFF=[
 {name:"Per Department",rank:"Department Heads",desc:"Chiefs, Sheriffs, and Directors are appointed as departments open."}];
 let config=loadConfig();
 function loadConfig(){try{const s=localStorage.getItem("hcrp_config");if(s){const c=JSON.parse(s);if(c.version===2)return c}}catch(e){}return JSON.parse(JSON.stringify(DEFAULTS))}
-function saveConfig(){localStorage.setItem("hcrp_config",JSON.stringify(config));renderAll()}
+let adminPw="";
+async function loadRemoteConfig(){try{const r=await fetch("/api/config");if(!r.ok)return;const d=await r.json();
+if(d.config&&d.config.version===2){config=d.config;localStorage.setItem("hcrp_config",JSON.stringify(config));renderAll()}}catch(e){}}
+async function saveConfig(){localStorage.setItem("hcrp_config",JSON.stringify(config));renderAll();
+if(adminPw){try{const r=await fetch("/api/config",{method:"PUT",headers:{"content-type":"application/json","x-admin-password":adminPw},body:JSON.stringify({config})});
+if(!r.ok)alert("Saved locally, but the database rejected the change. Check the admin password and try again.")}catch(e){alert("Saved locally, but the database could not be reached.")}}}
 function showPage(id){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));document.getElementById("page-"+id).classList.add("active");document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));window.scrollTo({top:0,behavior:"smooth"})}
 document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>showPage(b.dataset.page));
 let deptFilter="all";
@@ -191,23 +196,35 @@ function renderAdmin(){document.getElementById("annInput").value=config.announce
 config.departments.forEach((d,i)=>{const r=document.createElement("div");r.className="adminrow";r.innerHTML=`<span><b>${d.name}</b><br><span class="small">${d.area}</span></span>`;
 const s=document.createElement("select");["open","interest","whitelisted","closed"].forEach(v=>{const o=document.createElement("option");o.value=v;o.textContent=v[0].toUpperCase()+v.slice(1);o.selected=d.status===v;s.appendChild(o)});
 s.onchange=()=>{config.departments[i].status=s.value;saveConfig()};r.appendChild(s);w.appendChild(r)});
-const apps=JSON.parse(localStorage.getItem("hcrp_apps")||"[]");
-document.getElementById("adminApps").textContent=apps.length?apps.map(a=>a.when+" — "+a.roblox+" → "+a.department).join("\n"):"No applications saved in this browser yet.";}
+loadAdminApps();}
+async function loadAdminApps(){const el=document.getElementById("adminApps");el.textContent="Loading applications…";
+try{const r=await fetch("/api/applications",{headers:{"x-admin-password":adminPw}});const d=await r.json();
+const apps=d.applications||[];el.innerHTML=apps.length?"":"No applications in the database yet.";
+apps.forEach(a=>{const row=document.createElement("div");row.className="adminrow";
+row.innerHTML=`<span><b>#${a.id} ${a.roblox}</b> → ${a.department}<br><span class="small">${new Date(a.created_at).toLocaleString()} · Discord: ${a.discord||"—"} · Age: ${a.age_range} · ${a.status}</span></span>`;
+const sel=document.createElement("select");["pending","accepted","denied"].forEach(v=>{const o=document.createElement("option");o.value=v;o.textContent=v[0].toUpperCase()+v.slice(1);o.selected=a.status===v;sel.appendChild(o)});
+sel.onchange=async()=>{await fetch("/api/applications",{method:"PATCH",headers:{"content-type":"application/json","x-admin-password":adminPw},body:JSON.stringify({id:a.id,status:sel.value})});loadAdminApps()};
+row.appendChild(sel);el.appendChild(row)})}catch(e){el.textContent="Could not load applications from the database."}}
 function renderAll(){document.getElementById("announcement").textContent=config.announcement;renderDepts();renderStaff();renderApplyOptions();if(!document.getElementById("adminPanel").classList.contains("hidden"))renderAdmin()}
 document.getElementById("appForm").onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);const get=k=>f.get(k)||"";
 const text=`HUB CITY ROLEPLAY APPLICATION\nSubmitted: ${new Date().toLocaleString()}\nRoblox: ${get("roblox")}\nDiscord: ${get("discord")}\nAge range: ${get("age")}\nApplying for: ${get("department")}\nAvailability: ${get("availability")}\n\nER:LC EXPERIENCE\n${get("experience")}\n\nWHY HUB CITY / THIS DEPARTMENT\n${get("why")}\n\nSCENARIO ANSWER\n${get("scenario")}`;
 document.getElementById("appText").value=text;document.getElementById("appResult").classList.remove("hidden");
 const apps=JSON.parse(localStorage.getItem("hcrp_apps")||"[]");apps.push({when:new Date().toISOString(),roblox:get("roblox"),department:get("department"),text});localStorage.setItem("hcrp_apps",JSON.stringify(apps));
+document.getElementById("appResultTitle").textContent="Submitting…";
+fetch("/api/applications",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({roblox:get("roblox"),discord:get("discord"),age:get("age"),department:get("department"),experience:get("experience"),why:get("why"),scenario:get("scenario"),availability:get("availability")})})
+.then(async r=>{const d=await r.json().catch(()=>({}));
+document.getElementById("appResultTitle").textContent=r.ok?`Application submitted — #${d.id}`:"Database submit failed — copy/download your application and send it to staff."})
+.catch(()=>{document.getElementById("appResultTitle").textContent="Database submit failed — copy/download your application and send it to staff."});
 document.getElementById("appResult").scrollIntoView({behavior:"smooth"})};
 function copyApp(){navigator.clipboard.writeText(document.getElementById("appText").value);alert("Application copied. Paste it to staff in Discord.")}
 function downloadApp(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([document.getElementById("appText").value],{type:"text/plain"}));a.download="hub-city-roleplay-application.txt";a.click()}
 async function sha256(s){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
 async function adminLogin(){const pw=document.getElementById("adminPw").value;
-if(await sha256(pw)===ADMIN_HASH){document.getElementById("adminLogin").classList.add("hidden");document.getElementById("adminPanel").classList.remove("hidden");renderAdmin()}
+if(await sha256(pw)===ADMIN_HASH){adminPw=pw;document.getElementById("adminLogin").classList.add("hidden");document.getElementById("adminPanel").classList.remove("hidden");renderAdmin()}
 else document.getElementById("adminMsg").textContent="Incorrect password."}
-function saveAnnouncement(){config.announcement=document.getElementById("annInput").value;saveConfig();alert("Announcement saved in this browser.")}
+function saveAnnouncement(){config.announcement=document.getElementById("annInput").value;saveConfig();alert("Announcement saved to the database.")}
 function exportConfig(){document.getElementById("configText").value=JSON.stringify(config,null,2)}
 function importConfig(){try{config=JSON.parse(document.getElementById("configText").value);saveConfig();renderAdmin();alert("Config imported.")}catch(e){alert("That config JSON is not valid.")}}
 function resetConfig(){config=JSON.parse(JSON.stringify(DEFAULTS));saveConfig();renderAdmin()}
-renderAll();
+renderAll();loadRemoteConfig();
 </script></body></html>
