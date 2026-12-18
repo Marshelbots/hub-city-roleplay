@@ -2,6 +2,8 @@
 ### Hattiesburg · Petal · Oak Grove / North Lamar County, Mississippi
 *Research compiled overnight 2026-12-18 for Lucas / M. Bravo. For ER:LC roleplay planning. This is an unofficial fan/community planning document — not affiliated with any real agency.*
 
+> **Playable roster note (2026-12-18):** This document keeps the full real-life research, but the community roster was trimmed to departments that work in ER:LC: Hattiesburg PD, Forrest County Sheriff, Petal PD, Lamar County Sheriff, MHP Troop J, Hattiesburg Fire, Petal Fire, Oak Grove VFD, AAA Ambulance, MDOT District 6, Civilian Operations, and 911 Dispatch. Campus/hospital/school police, the task force, Rescue 7, Camp Shelby, Northeast Lamar, and ASAP were removed from the site roster.
+>
 > **How to read the rank sections**
 > - **Verified** = a rank/title/division found in a public source for that specific agency (source links at the end).
 > - **Proposed for RP** = a clean, playable ladder I built for the community where the real agency does not publish a full ladder. Do not present proposed ladders as the real agency's official structure.

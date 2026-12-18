@@ -48,17 +48,17 @@ footer{border-top:1px solid var(--line);color:var(--muted);padding:28px 20px;max
 
 <h2>The map, translated</h2>
 <table><tr><th>ER:LC</th><th>Real life</th><th>Who responds</th></tr>
-<tr><td><b>River City</b></td><td>Hattiesburg — “The Hub City”</td><td>Hattiesburg PD/FD, Southern Miss PD, Forrest General Police, AAA EMS</td></tr>
-<tr><td><b>Springfield</b></td><td>Petal, Forrest County</td><td>Petal PD/FD, Petal School Police, Macedonia &amp; Sunrise VFD</td></tr>
+<tr><td><b>River City</b></td><td>Hattiesburg — “The Hub City”</td><td>Hattiesburg PD/FD, AAA EMS</td></tr>
+<tr><td><b>Springfield</b></td><td>Petal, Forrest County</td><td>Petal PD/FD, Forrest County Sheriff</td></tr>
 <tr><td><b>Fairview</b></td><td>Oak Grove / West Hattiesburg, Lamar County</td><td>Lamar County Sheriff, Oak Grove VFD, Northeast Lamar Fire-Rescue, ASAP EMS</td></tr>
 <tr><td><b>County</b></td><td>Unincorporated Forrest &amp; north Lamar</td><td>Forrest/Lamar Sheriffs, volunteer fire districts, MHP Troop J, MDOT District 6</td></tr></table>
 
 <h2>Who we are</h2>
 <div class="grid">
 <div class="card"><h3>🚓 Jurisdiction RP</h3><p>Where you are decides who has primary. Cross a city limit and the call changes hands — just like the real Pine Belt.</p></div>
-<div class="card"><h3>🚒 Real departments</h3><p>Built from research on the actual agencies of Hattiesburg, Petal, and Oak Grove — from Forrest General Hospital Police to Rescue 7.</p></div>
+<div class="card"><h3>🚒 Real departments</h3><p>Built from research on the actual agencies of Hattiesburg, Petal, and Oak Grove — trimmed to the departments that actually work in ER:LC.</p></div>
 <div class="card"><h3>🎙️ Staffed dispatch</h3><p>911 communications is a real department here, with its own ranks and channels for Forrest and Lamar sides.</p></div>
-<div class="card"><h3>🌲 Pine Belt identity</h3><p>Hub City railroads, Leaf &amp; Bouie rivers, I-59/US-49/US-98, Camp Shelby next door, Southern Miss in town.</p></div>
+<div class="card"><h3>🌲 Pine Belt identity</h3><p>Hub City railroads, Leaf &amp; Bouie rivers, I-59/US-49/US-98, Southern Miss in town.</p></div>
 </div>
 
 <h2>How to join</h2>
@@ -118,8 +118,8 @@ footer{border-top:1px solid var(--line);color:var(--muted);padding:28px 20px;max
 <h2>Department Research</h2>
 <p class="lead">The short version. Full research — every department in Hattiesburg, Petal, and Oak Grove/north Lamar with rank structures and sources — is in the launch documents given to the Founder.</p>
 <div class="grid">
-<div class="card"><h3>Hattiesburg law</h3><p>Hattiesburg PD, Forrest County Sheriff, MHP Troop J, Southern Miss PD, Forrest General Hospital Police, Hattiesburg Public Schools Police, PRCC Forrest County Campus Police, William Carey Campus Security, 12th Circuit Task Force, Capitol Police, Commercial Transportation Enforcement.</p></div>
-<div class="card"><h3>Hattiesburg fire/EMS</h3><p>Hattiesburg FD (9 stations), AAA Ambulance, SEMAAD Rescue 7, Forrest County Fire Services, Dixie / North Forrest / McLaurin / Rawls Springs VFDs, Camp Shelby Army Fire.</p></div>
+<div class="card"><h3>Hattiesburg law</h3><p>Hattiesburg PD, Forrest County Sheriff, and MHP Troop J are the playable law departments. Campus, hospital, and school police were researched but cut — ER:LC has no campus, hospital-police, or school jurisdiction to patrol.</p></div>
+<div class="card"><h3>Hattiesburg fire/EMS</h3><p>Hattiesburg FD (9 stations) and AAA Ambulance are the playable fire/EMS departments in River City. Air ambulance and Camp Shelby were researched but cut — no helicopter or military base in ER:LC.</p></div>
 <div class="card"><h3>Petal</h3><p>Petal PD, Petal FD (3 stations), Petal School District Police, Macedonia VFD, Sunrise VFD — plus Forrest County Sheriff and AAA EMS.</p></div>
 <div class="card"><h3>Oak Grove / north Lamar</h3><p>No city PD — Lamar County Sheriff is primary. Oak Grove VFD, Northeast Lamar Fire-Rescue &amp; EMS, Lamar County School District Police, ASAP Ambulance.</p></div>
 <div class="card"><h3>Regional</h3><p>MDOT District 6 (HQ Hattiesburg), Forrest &amp; Lamar EMA, 911 PSAPs, corrections, municipal/circuit courts, Forestry Commission.</p></div>
@@ -149,10 +149,10 @@ footer{border-top:1px solid var(--line);color:var(--muted);padding:28px 20px;max
 
 <script>
 const ADMIN_HASH="09b893ce0ff97bbffc5204d2817e8e66d2ef25b21bad408c0ddb0f9b5a96798c";
-const DEFAULTS={announcement:"🚧 Launching soon — applications are open for core departments. Discord invite drops with the first patrol night.",
+const DEFAULTS={version:2,announcement:"🚧 Launching soon — applications are open for core departments. Discord invite drops with the first patrol night.",
 departments:[
 {id:"hpd",name:"Hattiesburg Police Department",cat:"Law Enforcement",team:"Police",area:"River City / Hattiesburg",status:"open",desc:"Primary city police for Hattiesburg. Patrol, Traffic, CID, Special Operations, K-9, STAR Team."},
-{id:"fcso",name:"Forrest County Sheriff's Office",cat:"Law Enforcement",team:"Sheriff",area:"Forrest County / Springfield fringe",status:"open",desc:"County patrol, investigations, warrants, corrections, court security, school resource deputies."},
+{id:"fcso",name:"Forrest County Sheriff's Office",cat:"Law Enforcement",team:"Sheriff",area:"Forrest County / Springfield fringe",status:"open",desc:"County patrol, investigations, warrants, corrections, court security."},
 {id:"hfd",name:"Hattiesburg Fire Department",cat:"Fire & EMS",team:"Fire & Rescue",area:"River City / Hattiesburg",status:"open",desc:"Career fire department, 9 stations. Suppression, rescue, prevention, arson investigation."},
 {id:"aaa",name:"AAA Ambulance Service",cat:"Fire & EMS",team:"Fire & Rescue",area:"Forrest Co. + Hattiesburg in Lamar",status:"open",desc:"Mississippi's oldest EMS provider. Ground ALS ambulances and dispatch."},
 {id:"mdot",name:"MDOT District 6",cat:"DOT & Civilian",team:"DOT",area:"Hattiesburg HQ, 14 counties",status:"open",desc:"Road maintenance, traffic signals, debris, emergency road work, towing support."},
@@ -162,15 +162,7 @@ departments:[
 {id:"petalfd",name:"Petal Fire Department",cat:"Fire & EMS",team:"Fire & Rescue",area:"Springfield / Petal",status:"interest",desc:"Career all-hazards department, 3 stations, engines, ladder, battalion."},
 {id:"lcso",name:"Lamar County Sheriff's Office",cat:"Law Enforcement",team:"Sheriff",area:"Fairview / Oak Grove & north Lamar",status:"interest",desc:"Primary law enforcement for Oak Grove — there is no Oak Grove PD."},
 {id:"ogvfd",name:"Oak Grove Volunteer Fire Department",cat:"Fire & EMS",team:"Fire & Rescue",area:"Fairview / Oak Grove",status:"interest",desc:"Mostly-volunteer fire department, 2 stations, Old Highway 24."},
-{id:"mhp",name:"Mississippi Highway Patrol — Troop J",cat:"Law Enforcement",team:"Sheriff",area:"I-59 · US-49 · US-98",status:"whitelisted",desc:"Highway enforcement and crash investigation across the Troop J counties."},
-{id:"usm",name:"Southern Miss Police Department",cat:"Law Enforcement",team:"Police",area:"University campus, Hattiesburg",status:"whitelisted",desc:"Sworn campus police, 24-hour patrol and dispatch."},
-{id:"fgh",name:"Forrest General Hospital Police",cat:"Law Enforcement",team:"Police",area:"Forrest General, US-49",status:"whitelisted",desc:"State-accredited hospital police department, 24/7."},
-{id:"nelamar",name:"Northeast Lamar Fire-Rescue & EMS",cat:"Fire & EMS",team:"Fire & Rescue",area:"NE Lamar / outlying Hattiesburg",status:"whitelisted",desc:"Volunteer fire-rescue and EMS for northeast Lamar County."},
-{id:"asap",name:"ASAP Ambulance Service",cat:"Fire & EMS",team:"Fire & Rescue",area:"Lamar County / Oak Grove",status:"whitelisted",desc:"ALS ambulance provider for Lamar County outside Hattiesburg city limits."},
-{id:"school",name:"School Police (Hattiesburg · Petal · Lamar)",cat:"Law Enforcement",team:"Police",area:"School campuses",status:"whitelisted",desc:"School resource officers and district police for the three school systems."},
-{id:"taskforce",name:"12th Circuit Court Task Force",cat:"Law Enforcement",team:"Police / Sheriff",area:"Forrest & Perry counties",status:"whitelisted",desc:"Multi-agency narcotics/gang task force. Members keep home-agency rank."},
-{id:"rescue7",name:"Rescue 7 / SEMAAD Air Ambulance",cat:"Fire & EMS",team:"Fire & Rescue",area:"Hattiesburg based, regional",status:"whitelisted",desc:"Helicopter EMS. Flight paramedic/nurse crew, whitelisted."},
-{id:"shelby",name:"Camp Shelby Fire & Public Safety",cat:"Fire & EMS",team:"Fire & Rescue / Police",area:"Camp Shelby, south Hattiesburg",status:"closed",desc:"Army fire & emergency services and installation public safety. Event/mutual-aid department."}
+{id:"mhp",name:"Mississippi Highway Patrol — Troop J",cat:"Law Enforcement",team:"Sheriff",area:"I-59 · US-49 · US-98",status:"whitelisted",desc:"Highway enforcement and crash investigation across the Troop J counties."}
 ]};
 const STAFF=[
 {name:"M. Bravo",rank:"Founder",desc:"Founder of Hub City Roleplay. Sr. Volunteer Firefighter in real life; building the Pine Belt in ER:LC."},
@@ -180,7 +172,7 @@ const STAFF=[
 {name:"Applications Open",rank:"Administrator / Moderator",desc:"Apply through the general application and note staff interest."},
 {name:"Per Department",rank:"Department Heads",desc:"Chiefs, Sheriffs, and Directors are appointed as departments open."}];
 let config=loadConfig();
-function loadConfig(){try{const s=localStorage.getItem("hcrp_config");if(s)return JSON.parse(s)}catch(e){}return JSON.parse(JSON.stringify(DEFAULTS))}
+function loadConfig(){try{const s=localStorage.getItem("hcrp_config");if(s){const c=JSON.parse(s);if(c.version===2)return c}}catch(e){}return JSON.parse(JSON.stringify(DEFAULTS))}
 function saveConfig(){localStorage.setItem("hcrp_config",JSON.stringify(config));renderAll()}
 function showPage(id){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));document.getElementById("page-"+id).classList.add("active");document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));window.scrollTo({top:0,behavior:"smooth"})}
 document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>showPage(b.dataset.page));

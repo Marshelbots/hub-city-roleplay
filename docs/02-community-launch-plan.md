@@ -21,7 +21,7 @@ Alternatives if you want a different feel (easy to rename everywhere — just sa
 
 ## 2. The concept (what goes on the homepage)
 
-Hub City Roleplay is a private ER:LC community that recreates the Hattiesburg metro — Hattiesburg as River City, Petal as Springfield, Oak Grove/west Hattiesburg as Fairview, and unincorporated Forrest/north Lamar as the county. Real departments, real jurisdictions, real boundaries: city police inside city limits, sheriffs in the county, volunteer fire in the districts, AAA vs. ASAP EMS split at the Hattiesburg city limit in Lamar County, Troop J on the highways, MDOT District 6 on the roads.
+Hub City Roleplay is a private ER:LC community that recreates the Hattiesburg metro — Hattiesburg as River City, Petal as Springfield, Oak Grove/west Hattiesburg as Fairview, and unincorporated Forrest/north Lamar as the county. Real departments, real jurisdictions, real boundaries: city police inside city limits, sheriffs in the county, volunteer fire in the districts, Troop J on the highways, MDOT District 6 on the roads.
 
 The selling point is **jurisdiction RP**: where you are determines who responds, who has primary, and who you call for mutual aid. That is what makes this different from a generic ER:LC server.
 
@@ -62,15 +62,16 @@ Rules of thumb: staff rank and in-character department rank are separate ladders
 Full reasoning is in document 01, Section 6. Short version:
 - **Open now:** HPD, Forrest County SO, HFD, AAA EMS, MDOT District 6, Civilian Ops, Dispatch.
 - **Interest-based:** Petal PD, Petal FD, Lamar County SO, Oak Grove VFD.
-- **Whitelisted/coming soon:** MHP Troop J, Southern Miss PD, Forrest General Police, Northeast Lamar Fire-Rescue, ASAP Ambulance, School Police, 12th Circuit Task Force, Rescue 7, Camp Shelby.
+- **Whitelisted:** MHP Troop J.
+- **Cut 2026-12-18 (researched, but won't work in ER:LC):** Southern Miss PD, Forrest General Hospital Police, School Police, 12th Circuit Task Force, Rescue 7 air ambulance, Camp Shelby, Northeast Lamar Fire-Rescue, and ASAP Ambulance. ER:LC has no campus/hospital/school jurisdiction, no helicopter, and no military base, and a second EMS provider would split a small roster. Detective work lives inside HPD/FCSO CID instead of a separate task force.
 
 Do not open a department until it has a head, a uniform/livery plan, and a callsign block. An empty "open" department kills momentum faster than a closed one.
 
 ### Callsign blocks (proposed)
-- HPD: 100-series · Petal PD: 200-series · Southern Miss UPD: 300-series · Forrest General PD: 350-series
+- HPD: 100-series · Petal PD: 200-series
 - FCSO: 400-series · LCSO: 500-series · MHP Troop J: J-series (J-1, J-2…)
-- HFD: Engine/Ladder/Battalion numbers by station · Petal FD: 200-series apparatus · Oak Grove VFD: 300-series · Northeast Lamar: 400-series
-- AAA EMS: Medic numbers · ASAP: Medic numbers with A-prefix · Rescue 7: Rescue 7
+- HFD: Engine/Ladder/Battalion numbers by station · Petal FD: 200-series apparatus · Oak Grove VFD: 300-series
+- AAA EMS: Medic numbers
 - MDOT: DOT numbers · Dispatch: "Hub City Dispatch" / "Forrest County" / "Lamar County" by channel
 
 ## 6. Honest limitations of tonight's build (read this)
@@ -107,7 +108,7 @@ Do not open a department until it has a head, a uniform/livery plan, and a calls
 
 - **Patrol nights:** scheduled sessions with dispatch staffed, departments in jurisdiction, civilian jobs running.
 - **Training nights:** academy/FTO for new department members.
-- **Event nights:** structure fire, major crash on I-59/US-49, severe weather/EMA activation, Camp Shelby mutual aid, task-force operation.
+- **Event nights:** structure fire, major crash on I-59/US-49, severe weather/EMA activation, multi-agency mutual-aid operation.
 - Keep a simple session log: date, host, departments staffed, major scenes. It becomes your community history and your recruiting material.
 
 ---
