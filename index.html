@@ -59,6 +59,11 @@ footer .foot{background:var(--panel);border:1px solid #1c1c1c;padding:20px;color
 .small{color:var(--muted);font-size:14px;line-height:1.6}.hidden{display:none!important}
 .adminrow{display:flex;gap:12px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:12px 0;flex-wrap:wrap}
 .adminrow select{width:auto;margin:0}
+.deptnav{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+.deptnav button{background:#3a3a3a;color:#fff;border:1px solid var(--line);padding:8px 12px;cursor:pointer;font-weight:700;font-size:13px}
+.deptnav button.active{background:var(--blue)}
+.depthead{border-bottom:3px solid var(--blue);padding-bottom:14px;margin-bottom:6px}
+.depthead h2{font-size:30px;margin:6px 0}
 ol.rules{line-height:1.8;color:#cfd3d6;padding-left:22px}ol.rules li{margin-bottom:10px}
 .faq h3{color:#2ea3e0;margin-top:22px}.faq p{color:#cfd3d6;line-height:1.7}
 </style></head><body>
@@ -139,6 +144,8 @@ ol.rules{line-height:1.8;color:#cfd3d6;padding-left:22px}ol.rules li{margin-bott
 <div class="filters"><button onclick="filterDept('all')">All</button><button onclick="filterDept('Law Enforcement')">Law Enforcement</button><button onclick="filterDept('Fire & EMS')">Fire &amp; EMS</button><button onclick="filterDept('DOT & Civilian')">DOT &amp; Civilian</button><button onclick="filterDept('open')">Open only</button></div>
 <div class="grid" id="deptGrid"></div>
 </div></section>
+
+<section class="page" id="page-department"><div class="panel" id="deptDetail"></div></section>
 
 <section class="page" id="page-rules"><div class="panel">
 <h2 class="accent-r" style="margin-top:0">Community Rules</h2>
@@ -243,10 +250,52 @@ let adminPw="";
 async function loadRemoteConfig(){try{const r=await fetch("/api/config");if(!r.ok)return;const d=await r.json();
 if(d.config&&d.config.version===2){config=d.config;localStorage.setItem("hcrp_config",JSON.stringify(config));renderAll()}}catch(e){}}
 async function saveConfig(){localStorage.setItem("hcrp_config",JSON.stringify(config));renderAll();
+(function(){const h=location.hash.replace('#','');if(h.startsWith('dept/'))showDept(h.slice(5));else if(['staff','departments','rules','faq','apply','admin'].includes(h))showPage(h)})();
 if(adminPw){try{const r=await fetch("/api/config",{method:"PUT",headers:{"content-type":"application/json","x-admin-password":adminPw},body:JSON.stringify({config})});
 if(!r.ok)alert("Saved locally, but the database rejected the change. Check the admin password and try again.")}catch(e){alert("Saved locally, but the database could not be reached.")}}}
 function showPage(id){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));document.getElementById("page-"+id).classList.add("active");document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));document.getElementById("crumb").textContent={home:"Home",staff:"Staff",departments:"Departments",rules:"Rules",faq:"FAQ",apply:"Apply",research:"Research",admin:"Admin"}[id]||id;window.scrollTo({top:0,behavior:"smooth"})}
-document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{history.replaceState(null,"","#"+b.dataset.page);showPage(b.dataset.page)});
+
+const DEPT_INFO={
+hpd:{short:"HPD",station:"PD Station (shared with FCSO)",callsign:"100-series",about:"Primary municipal police for Hattiesburg city limits on both the Forrest and Lamar sides of the city. In Hub City Roleplay, HPD owns River City: downtown, the residential grids, and everything inside city limits. Outside the city, HPD is mutual aid only.",divisions:["Patrol","Criminal Investigations (CID)","Traffic","Special Operations","STAR Team","K-9","Neighborhood Enhancement Team","Training / Academy","Internal Affairs"],ranks:["Cadet / Recruit","Officer I","Officer II","Officer III / FTO","Corporal","Sergeant","Lieutenant","Captain","Major","Assistant Chief","Chief of Police"],note:"Detective / Criminal Investigator is an assignment, not a rank above Sergeant."},
+fcso:{short:"FCSO",station:"PD Station (shared with HPD)",callsign:"400-series",about:"County law enforcement for unincorporated Forrest County, plus the Adult Detention Facility, Juvenile Detention Center, civil process and warrants, and court security. In-game, FCSO is primary across most of the county — the farms, High Rock, the industrial south, and everywhere that isn't a city limit or the Lamar corner.",divisions:["Patrol","Investigations","Warrants / Process","Training","Reserve","Dispatch","Corrections / Detention","Court Security"],ranks:["Reserve Deputy","Deputy","Deputy First Class","Corporal","Sergeant","Lieutenant","Captain","Major","Chief Deputy","Sheriff"],note:"Operations and Corrections bureaus are each led by a Major."},
+hfd:{short:"HFD",station:"FD Station 1",callsign:"Engine / Ladder / Battalion by station",about:"Hattiesburg's career fire department — 9 stations in real life, roughly 130 firefighters, its own academy, and a Fire Prevention division for inspections and arson investigation. In-game, HFD covers River City plus the center and south county.",divisions:["Suppression","Rescue","Fire Prevention","Arson Investigation","Training / Academy"],ranks:["Recruit","Firefighter","Firefighter / EMT","Engineer / Driver-Operator","Lieutenant","Captain","Battalion Chief","Deputy Chief","Assistant Chief","Fire Chief"],note:""},
+aaa:{short:"AAA",station:"Spawns FD Station 1 · parks at the AAA post",callsign:"Medic numbers",about:"Mississippi's oldest EMS provider, based in Hattiesburg since 1965. AAA covers Forrest County and the Hattiesburg city limits inside Lamar County. In-game, AAA is the countywide ground ambulance service — if someone needs a medic, it's AAA.",divisions:["Ground ALS Ambulance","EMS Dispatch","Field Operations"],ranks:["EMT","Advanced EMT","Paramedic","Field Supervisor","Operations Manager","Director / CEO"],note:"Emergency Medical Dispatcher is a dispatch-side role."},
+mdot:{short:"MDOT",station:"District 6 HQ — Hattiesburg",callsign:"DOT numbers",about:"Mississippi Department of Transportation District 6, headquartered in Hattiesburg and covering 14 southeast Mississippi counties including Forrest and Lamar. In-game, MDOT owns the roads: maintenance, signals, debris, emergency road work, and keeping traffic moving around scenes.",divisions:["Road Maintenance","Traffic Signals","Emergency Road Work","Tow / Recovery Support"],ranks:["Maintenance Technician I","Maintenance Technician II","Maintenance Technician III","Crew Leader","Maintenance Supervisor","District Engineer"],note:""},
+civ:{short:"CIV",station:"Everywhere",callsign:"Civilian callsigns by job",about:"The people who make the Pine Belt feel alive: business owners, hospital staff, news crews, transit drivers, tow operators, and everyday residents of Hattiesburg, Petal, and Oak Grove. Civilian Operations is where scenes start — and where the best roleplay usually comes from.",divisions:["Businesses","Hospital / Medical Staff","News & Media","Transit","Tow & Recovery","Residents"],ranks:["Resident","Employee","Business Owner","Civilian Coordinator"],note:"Civilian roles are characters, not ranks — play the person, not the ladder."},
+dispatch:{short:"911",station:"Communications Center",callsign:"Hub City Dispatch / Forrest County / Lamar County",about:"Call-taking and dispatch for law, fire, and EMS across Forrest and Lamar channels. Dispatch is a real department with its own ranks — dispatchers run the radio, track units, and decide who gets sent where. No in-game team required, which makes it perfect if you want in without being in-game.",divisions:["Call-Taking","Law Dispatch","Fire / EMS Dispatch","Training"],ranks:["Telecommunicator I (Call-Taker)","Telecommunicator II (Dispatcher)","Senior Telecommunicator / CTO","Shift Supervisor","Dispatch Manager"],note:"Dispatch is in charge of the radio. Priority traffic breaks in."},
+petalpd:{short:"Petal PD",station:"SO Station (shared with Lamar SO & MHP)",callsign:"200-series",about:"Municipal police for Petal — Springfield in-game, the pocket across the Leaf River. Petal PD is primary inside Petal city limits and mutual aid everywhere else. Small city, own department, own identity.",divisions:["Patrol","Traffic","Investigations","Animal Warden","Civilian Dispatch"],ranks:["Officer","Corporal","Sergeant","Lieutenant","Captain","Assistant Chief","Chief of Police"],note:""},
+petalfd:{short:"Petal FD",station:"FD Station 2",callsign:"200-series apparatus",about:"Petal's career, all-hazards fire department: 38 personnel, 3 stations, 3 engine companies, a ladder company, and a Battalion unit in real life, with specialties from hazmat to swift water. In-game, Petal Fire covers Springfield and the north/east county.",divisions:["Suppression","Ladder Company","Hazmat","Confined Space","Swift Water / Search & Rescue"],ranks:["Recruit","Firefighter","Engineer / Driver","Lieutenant","Captain","Battalion Chief","Assistant Chief","Fire Chief"],note:""},
+lcso:{short:"LCSO",station:"SO Station (shared with Petal PD & MHP)",callsign:"500-series",about:"County law enforcement for Lamar County — and the primary law enforcement for Oak Grove, because Oak Grove is unincorporated and has no police department of its own. In-game, LCSO owns the Fairview / northwest corner. City officers out there are outside their primary jurisdiction.",divisions:["Patrol","Investigations","Corrections","Civil / Warrants","K-9"],ranks:["Reserve Deputy","Deputy","Corporal","Sergeant","Lieutenant","Captain","Major","Chief Deputy","Sheriff"],note:""},
+ogvfd:{short:"Oak Grove VFD",station:"FD Station 3",callsign:"300-series apparatus",about:"Oak Grove's mostly-volunteer fire department — about 2 career and 20 volunteer members across 2 stations on Old Highway 24 in real life. In-game, Oak Grove VFD covers Fairview and the northwest corner: volunteer-fire country, where the closest station rolls and neighbors help neighbors.",divisions:["Suppression","Rescue","Community / Board"],ranks:["Probationary Firefighter","Firefighter","Engineer / Driver","Lieutenant","Captain","Assistant Chief","Fire Chief"],note:""},
+mhp:{short:"MHP Troop J",station:"SO Station (shared with Lamar SO & Petal PD)",callsign:"J-series (J-1, J-2…)",about:"Mississippi Highway Patrol Troop J, based in the Hattiesburg area and covering nine counties including Forrest and Lamar. Troop J owns the highways — I-59, US-49, US-98 in real life; Highway 55 and Highway 2 in-game — running traffic enforcement and crash investigation. Whitelisted: troopers are hand-picked.",divisions:["Highway Patrol","Crash Investigation","Commercial Vehicle Enforcement"],ranks:["Cadet","Trooper","Trooper First Class","Corporal","Sergeant","Master Sergeant","Lieutenant","Captain (Troop Commander)"],note:"Rank ladder compressed from the real Mississippi DPS statutory ladder for roleplay."}
+};
+let currentDept=null;
+function showDept(id){const d=config.departments.find(x=>x.id===id);if(!d)return;currentDept=id;const i=DEPT_INFO[id]||{};
+const nav=config.departments.map(x=>`<button class="${x.id===id?"active":""}" onclick="showDept('${x.id}')">${(DEPT_INFO[x.id]||{}).short||x.name}</button>`).join("");
+const ranks=(i.ranks||[]).map((r,n)=>`<tr><td>${n+1}</td><td>${r}</td></tr>`).join("");
+const divs=(i.divisions||[]).map(x=>`<span class="tag">${x}</span>`).join(" ");
+document.getElementById("deptDetail").innerHTML=`
+<div class="deptnav">${nav}</div>
+<div class="depthead"><div class="kicker">${d.cat} · ER:LC Team: ${d.team}</div><h2>${d.name}</h2>
+<p class="status ${d.status}">${statusLabel(d.status)}</p></div>
+<p class="lead">${i.about||d.desc}</p>
+<table><tr><th>Jurisdiction</th><td>${d.area}</td></tr>
+<tr><th>Station / Assets</th><td>${i.station||"—"}</td></tr>
+<tr><th>Callsigns</th><td>${i.callsign||"—"}</td></tr>
+<tr><th>Department Head</th><td>Vacant — seat open</td></tr></table>
+<h2 class="accent-b">Divisions &amp; Assignments</h2><p>${divs}</p>
+<h2 class="accent-t">Rank Structure</h2>
+<table><tr><th>#</th><th>Rank</th></tr>${ranks}</table>
+${i.note?`<p class="small">${i.note}</p>`:""}
+<h2 class="accent-r">Join ${i.short||d.name}</h2>
+<p class="lead">${d.status==="closed"?"Applications for this department are currently closed. General community membership interest is still open on the Apply tab.":"Applications are being accepted — head to the Apply tab and select this department."}</p>
+<button class="btn" ${d.status==="closed"?"disabled":""} onclick="showPage('apply');document.getElementById('deptSelect').value='${d.name.replace(/'/g,"\\'")}'">${d.status==="closed"?"Applications Closed":"Apply Now"}</button>
+<button class="btn alt" onclick="showPage('departments')">← All Departments</button>`;
+showPage("department");document.getElementById("crumb").textContent="Departments › "+(i.short||d.name);
+document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("active",b.dataset.page==="departments"));
+history.replaceState(null,"","#dept/"+id)}
+
 let deptFilter="all";
 function filterDept(f){deptFilter=f;renderDepts()}
 function statusLabel(s){return{open:"● Applications Open",interest:"● Interest Open",closed:"● Closed",whitelisted:"● Whitelisted"}[s]}
@@ -254,6 +303,7 @@ function renderDepts(){const g=document.getElementById("deptGrid");g.innerHTML="
 config.departments.filter(d=>deptFilter==="all"||d.cat===deptFilter||(deptFilter==="open"&&d.status==="open")).forEach(d=>{
 const c=document.createElement("div");c.className="card";
 c.innerHTML=`<h3>${d.name}</h3><span class="tag">${d.cat}</span><span class="tag">ER:LC: ${d.team}</span><span class="tag">${d.area}</span><p>${d.desc}</p><p class="status ${d.status}">${statusLabel(d.status)}</p>`;
+const v=document.createElement("button");v.className="btn";v.textContent="View Department";v.onclick=()=>showDept(d.id);c.appendChild(v);
 const b=document.createElement("button");b.className="btn"+(d.status==="closed"?" alt":"");b.textContent=d.status==="closed"?"Closed":"Apply";b.disabled=d.status==="closed";
 b.onclick=()=>{showPage("apply");document.getElementById("deptSelect").value=d.name};c.appendChild(b);g.appendChild(c)});}
 function renderStaff(){const g=document.getElementById("staffGrid");g.innerHTML="";STAFF.forEach(s=>{const c=document.createElement("div");c.className="card";c.innerHTML=`<div class="avatar">${s.name[0]}</div><div class="staffrank">${s.rank}</div><h3>${s.name}</h3><p>${s.desc}</p>`;g.appendChild(c)})}
