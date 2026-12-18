@@ -7,7 +7,7 @@
 *{box-sizing:border-box;border-radius:3px!important}
 body{margin:0;font-family:"Segoe UI",Helvetica,Arial,system-ui,sans-serif;background:linear-gradient(135deg,#141a23 25%,transparent 25%) -20px 0/40px 40px,linear-gradient(225deg,#121822 25%,transparent 25%) -20px 0/40px 40px,linear-gradient(315deg,#141a23 25%,transparent 25%) 0 0/40px 40px,linear-gradient(45deg,#121822 25%,transparent 25%) 0 0/40px 40px,var(--bg);color:var(--text);font-size:15px}
 a{color:#fff;text-decoration:underline}
-header{position:sticky;top:0;z-index:10;background:rgba(35,42,52,.97);border-bottom:1px solid #000}
+header{position:sticky;top:0;z-index:10;background:#232a34;border-bottom:1px solid #000}
 .nav{max-width:1310px;margin:auto;display:flex;align-items:center;gap:14px;padding:0 16px;min-height:60px;flex-wrap:wrap}
 .logo{font-weight:900;letter-spacing:.05em;font-size:19px;text-transform:uppercase}.logo span{color:var(--blue)}
 .tabs{margin-left:auto;display:flex;gap:2px;flex-wrap:wrap}
@@ -250,7 +250,6 @@ let adminPw="";
 async function loadRemoteConfig(){try{const r=await fetch("/api/config");if(!r.ok)return;const d=await r.json();
 if(d.config&&d.config.version===2){config=d.config;localStorage.setItem("hcrp_config",JSON.stringify(config));renderAll()}}catch(e){}}
 async function saveConfig(){localStorage.setItem("hcrp_config",JSON.stringify(config));renderAll();
-(function(){const h=location.hash.replace('#','');if(h.startsWith('dept/'))showDept(h.slice(5));else if(['staff','departments','rules','faq','apply','admin'].includes(h))showPage(h)})();
 if(adminPw){try{const r=await fetch("/api/config",{method:"PUT",headers:{"content-type":"application/json","x-admin-password":adminPw},body:JSON.stringify({config})});
 if(!r.ok)alert("Saved locally, but the database rejected the change. Check the admin password and try again.")}catch(e){alert("Saved locally, but the database could not be reached.")}}}
 function showPage(id){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));document.getElementById("page-"+id).classList.add("active");document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));document.getElementById("crumb").textContent={home:"Home",staff:"Staff",departments:"Departments",rules:"Rules",faq:"FAQ",apply:"Apply",research:"Research",admin:"Admin"}[id]||id;window.scrollTo({top:0,behavior:"smooth"})}
@@ -291,7 +290,7 @@ ${i.note?`<p class="small">${i.note}</p>`:""}
 <h2 class="accent-r">Join ${i.short||d.name}</h2>
 <p class="lead">${d.status==="closed"?"Applications for this department are currently closed. General community membership interest is still open on the Apply tab.":"Applications are being accepted — head to the Apply tab and select this department."}</p>
 <button class="btn" ${d.status==="closed"?"disabled":""} onclick="showPage('apply');document.getElementById('deptSelect').value='${d.name.replace(/'/g,"\\'")}'">${d.status==="closed"?"Applications Closed":"Apply Now"}</button>
-<button class="btn alt" onclick="showPage('departments')">← All Departments</button>`;
+<button class="btn alt" onclick="history.replaceState(null,'','#departments');showPage('departments')">← All Departments</button>`;
 showPage("department");document.getElementById("crumb").textContent="Departments › "+(i.short||d.name);
 document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("active",b.dataset.page==="departments"));
 history.replaceState(null,"","#dept/"+id)}
@@ -345,4 +344,5 @@ function exportConfig(){document.getElementById("configText").value=JSON.stringi
 function importConfig(){try{config=JSON.parse(document.getElementById("configText").value);saveConfig();renderAdmin();alert("Config imported.")}catch(e){alert("That config JSON is not valid.")}}
 function resetConfig(){config=JSON.parse(JSON.stringify(DEFAULTS));saveConfig();renderAdmin()}
 renderAll();loadRemoteConfig();
+(function(){const h=location.hash.replace('#','');if(h.startsWith('dept/'))showDept(h.slice(5));else if(['staff','departments','rules','faq','apply','admin'].includes(h))showPage(h)})();
 </script></body></html>
