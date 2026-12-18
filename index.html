@@ -35,7 +35,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);padding:28px 20px;max
 </style></head><body>
 <header><div class="nav"><div class="logo">HUB CITY <span>ROLEPLAY</span></div>
 <nav class="tabs" id="tabs">
-<button data-page="home" class="active">Home</button><button data-page="staff">Staff</button><button data-page="departments">Departments</button><button data-page="map">Jurisdiction Map</button><button data-page="apply">Apply</button><button data-page="research">Research</button><button data-page="admin">Admin</button>
+<button data-page="home" class="active">Home</button><button data-page="staff">Staff</button><button data-page="departments">Departments</button><button data-page="apply">Apply</button><button data-page="research">Research</button><button data-page="admin">Admin</button>
 </nav></div></header>
 <main>
 <div class="banner" id="announcement"></div>
@@ -92,22 +92,6 @@ footer{border-top:1px solid var(--line);color:var(--muted);padding:28px 20px;max
 <h2>Departments</h2><p class="lead">ER:LC gives us Police, Sheriff, Fire &amp; Rescue, DOT, and Civilian teams. Each real agency below is an overlay department inside one of those teams — separated by uniform, livery, callsign, and jurisdiction.</p>
 <div class="filters"><button onclick="filterDept('all')">All</button><button onclick="filterDept('Law Enforcement')">Law Enforcement</button><button onclick="filterDept('Fire & EMS')">Fire &amp; EMS</button><button onclick="filterDept('DOT & Civilian')">DOT &amp; Civilian</button><button onclick="filterDept('open')">Open only</button></div>
 <div class="grid" id="deptGrid"></div>
-</section>
-
-<section class="page" id="page-map">
-<h2>Jurisdiction Map</h2>
-<p class="lead">Where the scene happens decides who has primary jurisdiction. Everyone else is mutual aid.</p>
-<h3>Law Enforcement</h3><img src="/assets/law-jurisdiction-map.png" alt="Law enforcement jurisdiction map" style="width:100%;max-width:900px;display:block;margin:0 auto;border-radius:14px">
-<h3 style="margin-top:30px">Fire / EMS</h3><img src="/assets/fd-jurisdiction-map.png" alt="Fire and EMS jurisdiction map" style="width:100%;max-width:900px;display:block;margin:0 auto;border-radius:14px">
-<p class="banner" style="margin-top:18px">Station assets: SO station = Lamar Co. SO, Petal PD, MHP · PD station = HPD, FCSO</p>
-<div class="grid" style="margin-top:22px">
-<div class="card"><h3>🔴 Hattiesburg</h3><p>Hattiesburg PD and Hattiesburg Fire — River City (west). FD Station 1; AAA spawns here and parks at the AAA post.</p></div>
-<div class="card"><h3>🔵 Petal</h3><p>Petal PD and Petal Fire — Springfield, the top-right pocket off Highway 55. FD Station 2.</p></div>
-<div class="card"><h3>🟢 Oak Grove / Fairview</h3><p>Lamar County Sheriff and Oak Grove VFD — the smaller NW corner of the map. FD Station 3. No city PD, same as real Oak Grove.</p></div>
-<div class="card"><h3>🟠 Forrest County</h3><p>Forrest County Sheriff — most of the county: center, farms, and High Rock outside city limits.</p></div>
-<div class="card"><h3>🟣 Highways</h3><p>MHP Troop J and MDOT District 6 — Highway 55 and Highway 2 corridors.</p></div>
-<div class="card"><h3>⚪ Countywide</h3><p>AAA Ambulance, 911 Dispatch, and Civilian Operations — the whole map.</p></div>
-</div>
 </section>
 
 <section class="page" id="page-apply">
