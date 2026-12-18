@@ -32,7 +32,7 @@ The selling point is **jurisdiction RP**: where you are determines who responds,
 - **Staff** — interactive staff page with ranks. You (M. Bravo) are listed as Founder; every other seat is shown as vacant/applications-open. No invented people.
 - **Departments** — filterable department cards (Law / Fire & EMS / DOT & Civilian), each showing its ER:LC team, jurisdiction, and application status: **Open / Interest / Closed / Whitelisted**. Apply buttons jump to the application form with the department pre-selected.
 - **Apply** — general community application + department application in one form. It builds a clean application summary you can copy/download. See the honest limitation in Section 6.
-- **Admin panel** — password-protected (password sent to you privately in chat — it is not in the code or this document). From there you can flip any department between Open / Interest / Closed / Whitelisted, edit the announcement banner, and export/import the site config.
+- **Admin panel** — password-protected (password sent to you privately in chat — it is not in the code or this document). From there you can flip any department between Open / Interest / Closed / Whitelisted, edit the announcement banner, and review applications. Changes save to the database and are live for every visitor.
 - **Research** — a readable summary of the department research, linked to the full document.
 
 ### Documents (in this folder)
@@ -76,8 +76,8 @@ Do not open a department until it has a head, a uniform/livery plan, and a calls
 
 ## 6. Honest limitations of tonight's build (read this)
 
-1. **Admin changes and applications are browser-local in v1.** The site is a static Vercel site with no database yet. When you flip a department open/closed in the admin panel, it saves in *your* browser and you can export the config — but visitors won't see the change until that config is committed to the site (I can do that for you, or we add a backend). Same for applications: the form builds the application and saves a copy in the applicant's browser; it does not land in an inbox by itself yet.
-2. **The fix is one decision from you:** connect a Discord webhook, a Google Form, or a small database (Supabase/Firebase) and applications + department status become live for everyone. My recommendation: Discord webhook for applications first (fastest, where your community will live anyway), database later if the admin panel needs to be truly multi-admin.
+1. **Database connected 2026-12-18.** A free Neon Postgres database (`hub-city-roleplay-db`, US East) is connected to the Vercel project. Department statuses and the announcement live in the `site_config` table; applications land in the `applications` table and show in the admin panel with pending/accepted/denied controls. Tested end to end with a test application, then deleted it.
+2. **Discord webhook is next, when you're ready.** Applications already save to the database; a webhook would also post each new application into a staff Discord channel so nobody has to check the admin panel.
 3. **The admin password is a client-side lock.** It keeps casual visitors out; it is not bank-grade security. Don't reuse a personal password for it, and change it before you share admin access. (Only a hash of it is in the site code.)
 4. **No Discord, server code, liveries, or uniforms were touched** — you said the server and packs are already bought. Those need your accounts and your choices, listed next.
 
@@ -85,7 +85,7 @@ Do not open a department until it has a head, a uniform/livery plan, and a calls
 
 1. **Pick the name** — keep Hub City Roleplay or choose an alternative above.
 2. **Send me:** Discord invite link (or say "make the Discord structure"), ER:LC private server code/name, and any logo/colors you want.
-3. **Decide the application route** — Discord webhook (recommended), Google Form, or keep copy/paste for now.
+3. **Discord webhook** — say when and applications will also post to a staff channel.
 4. **Confirm launch departments** — approve or edit the open/interest/whitelisted list; I will flip the site to match.
 5. **Staff seats** — tell me who (if anyone) is Co-Founder/Director/Admins, or leave vacant and open staff applications.
 6. **Liveries/uniforms** — which departments get custom liveries first (suggest HPD, FCSO, HFD), and do you have someone making them?

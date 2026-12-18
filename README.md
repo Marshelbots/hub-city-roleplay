@@ -1,5 +1,5 @@
 # Hub City Roleplay
 
 ER:LC community website based on Hattiesburg, Petal, and Oak Grove, Mississippi.
-Static site: open `index.html`. Admin panel changes save in the browser; export config JSON to publish status changes.
+Static front end (`index.html`) plus Vercel serverless API routes (`api/`) backed by a Neon Postgres database (`hub-city-roleplay-db`) for site config and applications. Admin endpoints require the admin password header; only its SHA-256 hash is in code.
 Unofficial fan community, not affiliated with any real agency.
