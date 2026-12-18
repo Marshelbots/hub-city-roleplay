@@ -68,11 +68,10 @@ Full reasoning is in document 01, Section 6. Short version:
 Do not open a department until it has a head, a uniform/livery plan, and a callsign block. An empty "open" department kills momentum faster than a closed one.
 
 ### Callsign blocks (proposed)
-- HPD: 100-series · Petal PD: 200-series
-- FCSO: 400-series · LCSO: 500-series · MHP Troop J: J-series (J-1, J-2…)
-- HFD: Engine/Ladder/Battalion numbers by station · Petal FD: 200-series apparatus · Oak Grove VFD: 300-series
-- AAA EMS: Medic numbers
-- MDOT: DOT numbers · Dispatch: "Hub City Dispatch" / "Forrest County" / "Lamar County" by channel
+- HPD: H-## · Petal PD: P-## · MHP Troop J: J-##
+- FCSO: 4## · LCSO: 5## · AAA EMS: 9##
+- HFD: FD-1# · Petal FD: FD-2# · Oak Grove VFD: FD-3#
+- MDOT: DOT-## · Dispatch: "Hub City Dispatch" / "Forrest County" / "Lamar County" by channel
 
 ## 6. Honest limitations of tonight's build (read this)
 
