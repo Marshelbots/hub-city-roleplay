@@ -149,20 +149,20 @@ footer{border-top:1px solid var(--line);color:var(--muted);padding:28px 20px;max
 
 <script>
 const ADMIN_HASH="09b893ce0ff97bbffc5204d2817e8e66d2ef25b21bad408c0ddb0f9b5a96798c";
-const DEFAULTS={version:2,announcement:"🚧 Launching soon — applications are open for core departments. Discord invite drops with the first patrol night.",
+const DEFAULTS={version:2,announcement:"🚧 Launching soon — department applications are currently closed. Discord invite drops with the first patrol night.",
 departments:[
-{id:"hpd",name:"Hattiesburg Police Department",cat:"Law Enforcement",team:"Police",area:"River City / Hattiesburg",status:"open",desc:"Primary city police for Hattiesburg. Patrol, Traffic, CID, Special Operations, K-9, STAR Team."},
-{id:"fcso",name:"Forrest County Sheriff's Office",cat:"Law Enforcement",team:"Sheriff",area:"Forrest County / Springfield fringe",status:"open",desc:"County patrol, investigations, warrants, corrections, court security."},
-{id:"hfd",name:"Hattiesburg Fire Department",cat:"Fire & EMS",team:"Fire & Rescue",area:"River City / Hattiesburg",status:"open",desc:"Career fire department, 9 stations. Suppression, rescue, prevention, arson investigation."},
-{id:"aaa",name:"AAA Ambulance Service",cat:"Fire & EMS",team:"Fire & Rescue",area:"Forrest Co. + Hattiesburg in Lamar",status:"open",desc:"Mississippi's oldest EMS provider. Ground ALS ambulances and dispatch."},
-{id:"mdot",name:"MDOT District 6",cat:"DOT & Civilian",team:"DOT",area:"Hattiesburg HQ, 14 counties",status:"open",desc:"Road maintenance, traffic signals, debris, emergency road work, towing support."},
-{id:"civ",name:"Civilian Operations",cat:"DOT & Civilian",team:"Civilian",area:"Everywhere",status:"open",desc:"Businesses, hospital staff, news, transit, tow, and everyday Pine Belt life."},
-{id:"dispatch",name:"911 Dispatch / Communications",cat:"DOT & Civilian",team:"All teams",area:"Forrest & Lamar channels",status:"open",desc:"Call-taking and dispatch for law, fire, and EMS. A real department with its own ranks."},
-{id:"petalpd",name:"Petal Police Department",cat:"Law Enforcement",team:"Police",area:"Springfield / Petal",status:"interest",desc:"Petal city police: Patrol, Traffic, Investigations, Animal Warden."},
-{id:"petalfd",name:"Petal Fire Department",cat:"Fire & EMS",team:"Fire & Rescue",area:"Springfield / Petal",status:"interest",desc:"Career all-hazards department, 3 stations, engines, ladder, battalion."},
-{id:"lcso",name:"Lamar County Sheriff's Office",cat:"Law Enforcement",team:"Sheriff",area:"Fairview / Oak Grove & north Lamar",status:"interest",desc:"Primary law enforcement for Oak Grove — there is no Oak Grove PD."},
-{id:"ogvfd",name:"Oak Grove Volunteer Fire Department",cat:"Fire & EMS",team:"Fire & Rescue",area:"Fairview / Oak Grove",status:"interest",desc:"Mostly-volunteer fire department, 2 stations, Old Highway 24."},
-{id:"mhp",name:"Mississippi Highway Patrol — Troop J",cat:"Law Enforcement",team:"Sheriff",area:"I-59 · US-49 · US-98",status:"whitelisted",desc:"Highway enforcement and crash investigation across the Troop J counties."}
+{id:"hpd",name:"Hattiesburg Police Department",cat:"Law Enforcement",team:"Police",area:"River City / Hattiesburg",status:"closed",desc:"Primary city police for Hattiesburg. Patrol, Traffic, CID, Special Operations, K-9, STAR Team."},
+{id:"fcso",name:"Forrest County Sheriff's Office",cat:"Law Enforcement",team:"Sheriff",area:"Forrest County / Springfield fringe",status:"closed",desc:"County patrol, investigations, warrants, corrections, court security."},
+{id:"hfd",name:"Hattiesburg Fire Department",cat:"Fire & EMS",team:"Fire & Rescue",area:"River City / Hattiesburg",status:"closed",desc:"Career fire department, 9 stations. Suppression, rescue, prevention, arson investigation."},
+{id:"aaa",name:"AAA Ambulance Service",cat:"Fire & EMS",team:"Fire & Rescue",area:"Forrest Co. + Hattiesburg in Lamar",status:"closed",desc:"Mississippi's oldest EMS provider. Ground ALS ambulances and dispatch."},
+{id:"mdot",name:"MDOT District 6",cat:"DOT & Civilian",team:"DOT",area:"Hattiesburg HQ, 14 counties",status:"closed",desc:"Road maintenance, traffic signals, debris, emergency road work, towing support."},
+{id:"civ",name:"Civilian Operations",cat:"DOT & Civilian",team:"Civilian",area:"Everywhere",status:"closed",desc:"Businesses, hospital staff, news, transit, tow, and everyday Pine Belt life."},
+{id:"dispatch",name:"911 Dispatch / Communications",cat:"DOT & Civilian",team:"All teams",area:"Forrest & Lamar channels",status:"closed",desc:"Call-taking and dispatch for law, fire, and EMS. A real department with its own ranks."},
+{id:"petalpd",name:"Petal Police Department",cat:"Law Enforcement",team:"Police",area:"Springfield / Petal",status:"closed",desc:"Petal city police: Patrol, Traffic, Investigations, Animal Warden."},
+{id:"petalfd",name:"Petal Fire Department",cat:"Fire & EMS",team:"Fire & Rescue",area:"Springfield / Petal",status:"closed",desc:"Career all-hazards department, 3 stations, engines, ladder, battalion."},
+{id:"lcso",name:"Lamar County Sheriff's Office",cat:"Law Enforcement",team:"Sheriff",area:"Fairview / Oak Grove & north Lamar",status:"closed",desc:"Primary law enforcement for Oak Grove — there is no Oak Grove PD."},
+{id:"ogvfd",name:"Oak Grove Volunteer Fire Department",cat:"Fire & EMS",team:"Fire & Rescue",area:"Fairview / Oak Grove",status:"closed",desc:"Mostly-volunteer fire department, 2 stations, Old Highway 24."},
+{id:"mhp",name:"Mississippi Highway Patrol — Troop J",cat:"Law Enforcement",team:"Sheriff",area:"I-59 · US-49 · US-98",status:"closed",desc:"Highway enforcement and crash investigation across the Troop J counties."}
 ]};
 const STAFF=[
 {name:"M. Bravo",rank:"Founder",desc:"Founder of Hub City Roleplay. Sr. Volunteer Firefighter in real life; building the Pine Belt in ER:LC."},
